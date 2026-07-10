@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#eaedf2">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#eaedf2"/>
+    <rect x="300" y="250" width="600" height="300" rx="28" fill="#2f6fd6"/>
+    <path d="M360 470 L430 420 L500 445 L570 370 L640 405 L710 345 L840 360" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="360" y1="410" x2="840" y2="410" stroke="#ffd27a" stroke-width="6" stroke-dasharray="14 9"/>
+    <circle cx="600" cy="300" r="18" fill="#ffffff"/>
+  </svg>
+</template>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { background: #eaedf2; }
+  input::placeholder { color: #c2cad6; }
+  input:focus, select:focus, textarea:focus { border-color: #2f6fd6 !important; }
+  input[type=range] { accent-color: #2f6fd6; }
+  input[type=range].rangeX { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: linear-gradient(90deg,#d6483a 0%,#e0a020 50%,#2f9e6b 100%); outline: none; }
+  input[type=range].rangeX::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid #1b2230; cursor: grab; box-shadow: 0 2px 6px rgba(16,24,40,.25); margin-top: -1px; }
+  input[type=range].rangeX::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid #1b2230; cursor: grab; }
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;background:#eaedf2;font-family:'IBM Plex Sans Thai',sans-serif;color:#1b2230;-webkit-font-smoothing:antialiased;padding-bottom:48px">
+
+  <!-- UNIFIED TOP BAR -->
+  <div style="position:sticky;top:0;z-index:50;background:rgba(234,237,242,.9);backdrop-filter:blur(10px);border-bottom:1px solid #d7dce4">
+    <div style="max-width:1320px;margin:0 auto;padding:11px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:13px">
+        <div style="width:38px;height:38px;border-radius:11px;background:#2f6fd6;display:flex;align-items:center;justify-content:center;flex:none">
+          <div style="width:16px;height:16px;border:2.5px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg)"></div>
+        </div>
+        <div>
+          <div style="font-size:16px;font-weight:700;letter-spacing:-.2px;line-height:1.1">ลำโดมใหญ่ <span style="color:#67748a;font-weight:500;font-size:13.5px">Water Risk Platform</span></div>
+          <div style="font-size:11px;color:#8a93a3;margin-top:2px">สถานี PMTS7 ลำโดมใหญ่ บ้านนาเยีย จ.อุบลราชธานี · ข้อมูลล่าสุด {{ readingDate }}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:5px;background:#fff;border:1px solid #e2e7ee;border-radius:999px;padding:4px">
+        <sc-if value="{{ showMonitor }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ goMonitor }}" style="font-family:inherit;font-size:13px;font-weight:600;padding:8px 16px;border:none;border-radius:999px;cursor:pointer;background:#1b2230;color:#fff">ติดตามน้ำ</button>
+        </sc-if>
+        <sc-if value="{{ showPlan }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ goMonitor }}" style="font-family:inherit;font-size:13px;font-weight:600;padding:8px 16px;border:none;border-radius:999px;cursor:pointer;background:transparent;color:#67748a">ติดตามน้ำ</button>
+        </sc-if>
+        <sc-if value="{{ showPlan }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ goPlan }}" style="font-family:inherit;font-size:13px;font-weight:600;padding:8px 16px;border:none;border-radius:999px;cursor:pointer;background:#1b2230;color:#fff">แผนรับมือภัยแล้ง</button>
+        </sc-if>
+        <sc-if value="{{ showMonitor }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ goPlan }}" style="font-family:inherit;font-size:13px;font-weight:600;padding:8px 16px;border:none;border-radius:999px;cursor:pointer;background:transparent;color:#67748a">แผนรับมือภัยแล้ง</button>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VIEW 1: MONITOR ============ -->
+  <sc-if value="{{ showMonitor }}" hint-placeholder-val="{{ true }}">
+  <div style="max-width:1320px;margin:0 auto;padding:24px 28px 0">
+
+    <div style="display:flex;align-items:baseline;gap:12px;margin:6px 0 14px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#2f6fd6">A</span>
+      <h2 style="margin:0;font-size:16px;font-weight:700">สถานการณ์ปัจจุบัน &amp; ย้อนหลัง <span style="color:#9aa7b8;font-weight:500;font-size:13px">Observed</span></h2>
+    </div>
+
+    <div style="display:grid;{{ kpiGridStyle }};gap:14px;margin-bottom:16px">
+      <div style="background:#fff;border:1px solid #e2e7ee;border-radius:14px;padding:15px 17px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="font-size:12px;color:#67748a;display:flex;align-items:center;justify-content:space-between">ระดับน้ำปัจจุบัน <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:#8a93a3">{{ readingDate }}</span></div>
+        <div style="display:flex;align-items:baseline;gap:6px;margin-top:8px">
+          <span style="font-size:34px;font-weight:700;font-family:'IBM Plex Mono',monospace;letter-spacing:-1px">{{ curLevel }}</span>
+          <span style="font-size:13px;color:#67748a">ม.รทก.</span>
+          <span style="margin-left:auto;font-size:12px;font-weight:600;color:{{ curStatusColor }};background:{{ curStatusHalo }};padding:3px 9px;border-radius:999px">{{ curStatusWord }}</span>
+        </div>
+        <div style="font-size:11px;color:#8a93a3;margin-top:10px">เทียบระดับน้ำน้อยวิกฤต <b style="color:#2f9e6b;font-family:'IBM Plex Mono',monospace">{{ aboveCritical }}</b> ม.</div>
+      </div>
+
+      <div style="background:#fff;border:1px solid #e2e7ee;border-radius:14px;padding:15px 17px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="font-size:12px;color:#67748a">เทียบเกณฑ์ความจุลำน้ำ</div>
+        <div style="margin-top:11px;display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px"><span style="color:#67748a">ระดับตลิ่ง</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;color:#d6483a">{{ bankVal }} <span style="color:#b3bccb;font-weight:400">ม.รทก.</span></span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px"><span style="color:#67748a">ระดับท้องน้ำ</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;color:#1b2230">{{ bedVal }} <span style="color:#b3bccb;font-weight:400">ม.รทก.</span></span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px"><span style="color:#67748a">% ความจุลำน้ำ</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:600;color:{{ capColor }}">{{ pctCapacity }}% · {{ capacityZone }}</span></div>
+        </div>
+      </div>
+
+      <div style="background:#fff;border:1px solid #e2e7ee;border-radius:14px;padding:15px 17px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="font-size:12px;color:#67748a">ฝนสะสมปี 2569 (YTD)</div>
+        <div style="display:flex;align-items:baseline;gap:6px;margin-top:8px">
+          <span style="font-size:34px;font-weight:700;font-family:'IBM Plex Mono',monospace;letter-spacing:-1px">{{ rainYTD }}</span>
+          <span style="font-size:14px;color:#67748a">มม.</span>
+        </div>
+        <div style="font-size:11.5px;color:#8a93a3;margin-top:9px">ต่ำกว่าเฉลี่ย 3 ปี <b style="color:#e0a020;font-family:'IBM Plex Mono',monospace">{{ rainPct }}%</b> · สัญญาณแล้ง</div>
+      </div>
+
+      <div style="background:#fff;border:1px solid #e2e7ee;border-radius:14px;padding:15px 17px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="font-size:12px;color:#67748a">เดือนเสี่ยงแล้งสูงสุด (คาดการณ์)</div>
+        <div style="display:flex;align-items:baseline;gap:8px;margin-top:8px">
+          <span style="font-size:26px;font-weight:700">{{ peakRiskMonth }}</span>
+          <span style="margin-left:auto;font-size:22px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:{{ peakRiskColor }}">{{ peakRiskVal }}%</span>
+        </div>
+        <div style="font-size:11.5px;color:#8a93a3;margin-top:9px">ช่วงเสี่ยงสูง: <b style="color:#1b2230">{{ riskWindow }}</b></div>
+      </div>
+    </div>
+
+    <div style="display:grid;{{ observedGridStyle }};gap:14px;margin-bottom:26px">
+      <div style="background:#fff;border:1px solid #e2e7ee;border-radius:16px;padding:18px 18px 12px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px">
+          <div>
+            <div style="font-size:14.5px;font-weight:700">ระดับน้ำรายเดือน เทียบหลายปี</div>
+            <div style="font-size:11.5px;color:#8a93a3;margin-top:2px">หน่วย: ม.รทก. · แถบสี = เกณฑ์ความจุลำน้ำ (น้ำมาก/ปานกลาง/น้ำน้อย/วิกฤต) · แท่งฟ้าจาง = ฝนเฉลี่ย 3 ปี รายเดือน (มม.)</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">{{ yearChipsEl }}</div>
+        </div>
+        {{ waterChartEl }}
+      </div>
+
+      <div style="background:#fff;border:1px solid #e2e7ee;border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="font-size:14.5px;font-weight:700">เกจระดับน้ำ</div>
+        <div style="font-size:11.5px;color:#8a93a3;margin-top:2px;margin-bottom:6px">เทียบเส้นวิกฤต ณ ปัจจุบัน</div>
+        {{ gaugeEl }}
+      </div>
+    </div>
+
+    <div style="display:grid;{{ analysisGridStyle }};gap:14px;margin-bottom:26px">
+
+      <div style="background:#fff;border:1px solid #e2e7ee;border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="font-size:14.5px;font-weight:700">แนวโน้ม &amp; เวลานำ <span style="color:#9aa7b8;font-weight:500;font-size:12px">Trend &amp; lead time</span></div>
+        <div style="margin-top:14px;display:flex;flex-direction:column;gap:14px">
+          <div>
+            <div style="font-size:11.5px;color:#67748a">อัตราเปลี่ยนแปลงล่าสุด (4 สัปดาห์)</div>
+            <div style="display:flex;align-items:baseline;gap:8px;margin-top:5px">
+              <span style="font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:#2f9e6b">{{ recentRate }}</span>
+              <span style="font-size:12px;color:#67748a">ซม./สัปดาห์</span>
+              <span style="margin-left:auto;font-size:11.5px;font-weight:600;color:#2f9e6b;background:#eaf6ef;padding:3px 9px;border-radius:999px">{{ recentTrendWord }}</span>
+            </div>
+          </div>
+          <div style="height:1px;background:#eef1f5"></div>
+          <div>
+            <div style="font-size:11.5px;color:#67748a">คาดถึงเกณฑ์น้ำน้อยวิกฤต (108.89 ม.รทก.)</div>
+            <div style="display:flex;align-items:baseline;gap:8px;margin-top:5px">
+              <span style="font-size:24px;font-weight:700">{{ leadTimeDate }}</span>
+              <span style="margin-left:auto;font-size:13px;font-family:'IBM Plex Mono',monospace;color:#67748a">~{{ leadTimeDays }} วัน</span>
+            </div>
+          </div>
+          <div style="font-size:11px;color:#9aa7b8;line-height:1.5">อิงรูปแบบการลดของระดับน้ำในฤดูแล้ง (พ.ย.–เม.ย.) — ระดับขณะนี้กำลังฟื้นตัวตามฝนต้นฤดู</div>
+        </div>
+      </div>
+
+      <div style="background:#fff;border:1px solid #e2e7ee;border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+          <div>
+            <div style="font-size:14.5px;font-weight:700">ฝนจริง vs ค่าเฉลี่ย 3 ปี <span style="color:#9aa7b8;font-weight:500;font-size:12px">YTD</span></div>
+            <div style="font-size:11.5px;color:#8a93a3;margin-top:2px">สะสม ม.ค.–มิ.ย. (มม.) · เฉลี่ย 2567–2569</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:22px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:#e0a020">{{ rainPctSigned }}%</div>
+            <div style="font-size:10.5px;color:#9aa7b8">ขาดดุล</div>
+          </div>
+        </div>
+        {{ rainMiniEl }}
+        <div style="display:flex;gap:14px;font-size:11px;color:#67748a;margin-top:6px">
+          <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#cfddf2"></span>เฉลี่ย 3 ปี (2567–69)</span>
+          <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#2f6fd6"></span>ปีนี้ (2569)</span>
+        </div>
+      </div>
+
+      <div style="background:#fff;border:1px solid #e2e7ee;border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div style="font-size:14.5px;font-weight:700">สมดุลน้ำ vs ความต้องการ <span style="color:#9aa7b8;font-weight:500;font-size:12px">Water balance</span></div>
+          <button onClick="{{ resetBalance }}" style="font-family:inherit;font-size:10.5px;color:#9aa7b8;background:none;border:1px solid #e2e7ee;border-radius:7px;padding:4px 9px;cursor:pointer">รีเซ็ต</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:14px">
+          <div style="flex:1">
+            <div style="font-size:10.5px;color:#67748a">ความต้องการรวม</div>
+            <input type="number" value="{{ grossVal }}" onInput="{{ onGross }}" style="width:100%;margin-top:3px;font-size:17px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:#1b2230;padding:3px 6px;border:1px solid #e2e7ee;border-radius:7px;outline:none;background:#fcfcfd">
+            <div style="font-size:9.5px;color:#9aa7b8;margin-top:3px">ลบ.ม./วัน</div>
+          </div>
+          <div style="flex:1">
+            <div style="font-size:10.5px;color:#67748a">บำบัดและนำกลับมาใช้</div>
+            <input type="number" value="{{ recycleVal }}" onInput="{{ onRecycle }}" style="width:100%;margin-top:3px;font-size:17px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:#2f9e6b;padding:3px 6px;border:1px solid #e2e7ee;border-radius:7px;outline:none;background:#fcfcfd">
+            <div style="font-size:9.5px;color:#2f9e6b;margin-top:3px">{{ recyclePct }}% ของการใช้</div>
+          </div>
+          <div style="flex:1">
+            <div style="font-size:10.5px;color:#67748a">ดึงน้ำดิบมาใช้</div>
+            <div style="font-size:17px;font-weight:700;font-family:'IBM Plex Mono',monospace;margin-top:6px;color:#2f6fd6">{{ netIntake }}</div>
+            <div style="font-size:9.5px;color:#9aa7b8;margin-top:3px">= ความต้องการ − บำบัด</div>
+          </div>
+        </div>
+        <div style="height:1px;background:#eef1f5;margin:14px 0"></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;gap:8px"><span style="color:#67748a;white-space:nowrap">บ่อน้ำดิบ</span><span style="display:flex;align-items:center;gap:5px"><input type="number" value="{{ rawPondVal }}" onInput="{{ onRawPond }}" style="width:108px;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px;text-align:right;padding:4px 7px;border:1px solid #e2e7ee;border-radius:7px;outline:none;background:#fcfcfd"><span style="font-size:10px;color:#9aa7b8">ลบ.ม.</span></span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;gap:8px"><span style="color:#67748a;white-space:nowrap">บ่อ Oxidation Pond</span><span style="display:flex;align-items:center;gap:5px"><input type="number" value="{{ treatedPondVal }}" onInput="{{ onTreatedPond }}" style="width:108px;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12px;color:#2f9e6b;text-align:right;padding:4px 7px;border:1px solid #e2e7ee;border-radius:7px;outline:none;background:#fcfcfd"><span style="font-size:10px;color:#9aa7b8">ลบ.ม.</span></span></div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;font-size:12px;border-top:1px dashed #e2e7ee;padding-top:8px"><span style="color:#1b2230;font-weight:600">สำรองรวม</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:700">{{ totalStoreFmt }} <span style="font-size:10px;color:#9aa7b8;font-weight:400">ลบ.ม.</span></span></div>
+        </div>
+        <div style="margin-top:12px">
+          <div style="display:flex;align-items:baseline;justify-content:space-between">
+            <span style="font-size:11.5px;color:#67748a">หากพึ่งบ่อสำรองล้วน*</span>
+            <span style="font-size:13px;font-weight:700;color:{{ runwayColor }}"><b style="font-size:22px;font-family:'IBM Plex Mono',monospace">{{ bufferDays }}</b> วัน</span>
+          </div>
+          <div style="position:relative;height:12px;border-radius:999px;background:#eef1f5;margin-top:8px;overflow:hidden">
+            <div style="position:absolute;left:0;top:0;height:100%;width:{{ runwayPct }}%;background:{{ runwayColor }};border-radius:999px"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:#9aa7b8;margin-top:4px"><span>0</span><span>ฤดูแล้ง ~181 วัน</span></div>
+        </div>
+        <div style="background:#eaf6ef;border:1px solid #bfe3cd;border-radius:10px;padding:9px 12px;margin-top:12px;font-size:11px;color:#1f7a4d;line-height:1.5">{{ recycleBadge }}</div>
+        <div style="background:#fbf6ec;border:1px solid #f0e2c4;border-radius:10px;padding:9px 12px;margin-top:8px;font-size:11px;color:#7a6428;line-height:1.5">{{ balanceWarning }}</div>
+        <div style="font-size:9.5px;color:#b3bccb;margin-top:8px">* สมมติแม่น้ำต่ำกว่าเกณฑ์สูบ ใช้น้ำดิบสุทธิ {{ netIntake }} ลบ.ม./วัน</div>
+      </div>
+
+    </div>
+
+    <div style="display:flex;align-items:baseline;gap:12px;margin:6px 0 6px">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#e0a020">B</span>
+      <h2 style="margin:0;font-size:16px;font-weight:700">คาดการณ์ความเสี่ยงภัยแล้ง <span style="color:#9aa7b8;font-weight:500;font-size:13px">Drought Forecast · 12 เดือนข้างหน้า</span></h2>
+    </div>
+
+    <div style="background:linear-gradient(180deg,#1b2230,#222b3b);border-radius:16px;padding:18px 22px;margin-bottom:16px;color:#fff;box-shadow:0 6px 20px rgba(16,24,40,.18)">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+        <div>
+          <div style="font-size:13px;font-weight:600">สมมติฐานปริมาณฝน <span style="color:#9aa7b8;font-weight:400">Rainfall scenario · เทียบค่าเฉลี่ยปกติ</span></div>
+          <div style="font-size:11.5px;color:#9aa7b8;margin-top:3px">เลื่อนเพื่อจำลองผลต่อความเสี่ยงแล้งรายเดือน</div>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:6px">
+          <span style="font-size:34px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:{{ scenarioColor }}">{{ scenarioPct }}</span>
+          <span style="font-size:15px;color:#9aa7b8">% จากค่าเฉลี่ย</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:14px">
+        <span style="font-size:11px;color:#9aa7b8;font-family:'IBM Plex Mono',monospace;width:64px">−40% แล้ง</span>
+        <input type="range" class="rangeX" min="-40" max="40" step="1" value="{{ scenario }}" onInput="{{ onScenario }}" style="flex:1;min-width:160px">
+        <span style="font-size:11px;color:#9aa7b8;font-family:'IBM Plex Mono',monospace;width:64px;text-align:right">+40% ฝนดี</span>
+        <button onClick="{{ resetScenario }}" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:inherit">รีเซ็ต</button>
+      </div>
+    </div>
+
+    <div style="display:grid;{{ riskGridStyle }};gap:14px;margin-bottom:26px">
+      <div style="background:#fff;border:1px solid #e2e7ee;border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+          <div style="font-size:14.5px;font-weight:700">ปฏิทินความเสี่ยงแล้งรายเดือน</div>
+          <div style="display:flex;gap:14px;font-size:11px;color:#67748a">
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#2f9e6b"></span>ปกติ</span>
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#e0a020"></span>เฝ้าระวัง</span>
+            <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#d6483a"></span>วิกฤต</span>
+          </div>
+        </div>
+        {{ riskCalendarEl }}
+      </div>
+      <div style="background:#fff;border:1px solid #e2e7ee;border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(16,24,40,.04);display:flex;flex-direction:column;gap:14px">
+        <div>
+          <div style="font-size:12px;color:#67748a">จำนวนเดือนเสี่ยงสูง (≥60%)</div>
+          <div style="display:flex;align-items:baseline;gap:6px;margin-top:6px"><span style="font-size:40px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:#d6483a">{{ highRiskCount }}</span><span style="font-size:14px;color:#67748a">เดือน</span></div>
+        </div>
+        <div style="height:1px;background:#eef1f5"></div>
+        <div>
+          <div style="font-size:12px;color:#67748a;margin-bottom:6px">ช่วงเสี่ยงแล้งสูงสุด</div>
+          <div style="font-size:15px;font-weight:600;line-height:1.4">{{ riskWindow }}</div>
+        </div>
+        <div style="background:#fbf6ec;border:1px solid #f0e2c4;border-radius:12px;padding:12px 14px">
+          <div style="font-size:12px;font-weight:600;color:#9a6a12;margin-bottom:4px">คำแนะนำ</div>
+          <div style="font-size:12px;color:#7a6428;line-height:1.5">{{ riskAdvice }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;font-size:11px;color:#9aa7b8;margin-top:6px;font-family:'IBM Plex Mono',monospace">ข้อมูลจำลองเพื่อการออกแบบ (mock data) · มิใช่ข้อมูลอุทกวิทยาจริง</div>
+
+  </div>
+  </sc-if>
+
+  <!-- ============ VIEW 2: MITIGATION PLAN ============ -->
+  <sc-if value="{{ showPlan }}" hint-placeholder-val="{{ false }}">
+  <div style="max-width:1200px;margin:0 auto;padding:24px 28px 0">
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px">
+      <div style="background:#fff;border:1px solid #e2e7ee;border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="font-size:12px;color:#67748a;display:flex;align-items:center;gap:7px"><span style="width:10px;height:10px;border-radius:3px;background:#2f9e6b"></span>การประหยัดน้ำ — ทำได้แล้ว</div>
+        <div style="display:flex;align-items:baseline;gap:6px;margin-top:9px">
+          <span style="font-size:30px;font-weight:700;font-family:'IBM Plex Mono',monospace;letter-spacing:-1px">{{ realizedSavingFmt }}</span>
+          <span style="font-size:13px;color:#67748a">ลบ.ม./วัน</span>
+        </div>
+        <div style="height:7px;border-radius:999px;background:#eef1f5;margin-top:10px;overflow:hidden"><div style="height:100%;width:{{ savingPct }}%;background:#2f9e6b;border-radius:999px"></div></div>
+        <div style="font-size:11px;color:#8a93a3;margin-top:7px">เป้าหมายรวม <b style="color:#1b2230">{{ targetSavingFmt }}</b> ลบ.ม./วัน · {{ savingPct }}%</div>
+      </div>
+
+      <div style="background:#fff;border:1px solid #e2e7ee;border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(16,24,40,.04)">
+        <div style="font-size:12px;color:#67748a;display:flex;align-items:center;gap:7px"><span style="width:10px;height:10px;border-radius:3px;background:#2f6fd6"></span>แหล่งน้ำสำรอง — ทำได้แล้ว</div>
+        <div style="display:flex;align-items:baseline;gap:6px;margin-top:9px">
+          <span style="font-size:30px;font-weight:700;font-family:'IBM Plex Mono',monospace;letter-spacing:-1px">{{ realizedSourceFmt }}</span>
+          <span style="font-size:13px;color:#67748a">ลบ.ม./วัน</span>
+        </div>
+        <div style="height:7px;border-radius:999px;background:#eef1f5;margin-top:10px;overflow:hidden"><div style="height:100%;width:{{ sourcePct }}%;background:#2f6fd6;border-radius:999px"></div></div>
+        <div style="font-size:11px;color:#8a93a3;margin-top:7px">เป้าหมายรวม <b style="color:#1b2230">{{ targetSourceFmt }}</b> ลบ.ม./วัน · {{ sourcePct }}%</div>
+      </div>
+
+      <div style="background:linear-gradient(180deg,#1b2230,#222b3b);border-radius:14px;padding:16px 18px;box-shadow:0 6px 18px rgba(16,24,40,.16);color:#fff">
+        <div style="font-size:12px;color:#9aa7b8">ผลต่อบ่อสำรอง (พึ่งบ่อล้วน)</div>
+        <div style="display:flex;align-items:baseline;gap:9px;margin-top:9px">
+          <span style="font-size:15px;color:#9aa7b8;font-family:'IBM Plex Mono',monospace">{{ bufBaselineFmt }} วัน</span>
+          <span style="color:#9aa7b8">→</span>
+          <span style="font-size:26px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:{{ bufBarColor }}">{{ bufRLabel }}</span>
+        </div>
+        <div style="height:7px;border-radius:999px;background:rgba(255,255,255,.12);margin-top:11px;overflow:hidden"><div style="height:100%;width:{{ bufBarPct }}%;background:{{ bufBarColor }};border-radius:999px"></div></div>
+        <div style="font-size:11px;color:#9aa7b8;margin-top:7px">{{ bufFLabel }} · ฤดูแล้ง ~{{ dryWindowFmt }} วัน</div>
+      </div>
+    </div>
+
+    <div style="background:#fff;border:1px solid #e2e7ee;border-radius:16px;padding:20px 22px;box-shadow:0 1px 2px rgba(16,24,40,.04);margin-bottom:18px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="width:30px;height:30px;border-radius:9px;background:#eaf6ef;color:#2f9e6b;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'IBM Plex Mono',monospace">1</span>
+          <div>
+            <div style="font-size:16px;font-weight:700">การประหยัดน้ำ <span style="color:#9aa7b8;font-weight:500;font-size:12.5px">Water Saving</span></div>
+            <div style="font-size:11.5px;color:#8a93a3;margin-top:1px">ทำได้แล้ว {{ realizedSavingFmt }} / เป้าหมาย {{ targetSavingFmt }} ลบ.ม./วัน · งบลงทุน {{ savingBudgetMFmt }} ลบ.</div>
+          </div>
+        </div>
+        <button onClick="{{ addSaving }}" style="font-family:inherit;font-size:12.5px;font-weight:600;color:#2f9e6b;background:#eaf6ef;border:1px solid #bfe3cd;border-radius:9px;padding:8px 14px;cursor:pointer">+ เพิ่มโปรเจ็ค</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:0 18px;margin-top:14px">
+        <div style="font-size:10.5px;color:#9aa7b8;align-self:end;padding-bottom:4px">รายละเอียดโปรเจ็ค</div>
+        <div style="display:grid;grid-template-columns:repeat(12,1fr)">
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">ก.ค.<br>69</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">ส.ค.<br>69</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">ก.ย.<br>69</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">ต.ค.<br>69</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">พ.ย.<br>69</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">ธ.ค.<br>69</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">ม.ค.<br>70</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">ก.พ.<br>70</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">มี.ค.<br>70</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">เม.ย.<br>70</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">พ.ค.<br>70</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">มิ.ย.<br>70</span>
+        </div>
+      </div>
+
+      <sc-for list="{{ savingProjects }}" as="p" hint-placeholder-count="3">
+        <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:0 18px;border-top:1px solid #eef1f5;padding:15px 0">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <select value="{{ p.status }}" onChange="{{ p.onStatus }}" style="font-family:inherit;font-size:11.5px;font-weight:600;padding:5px 8px;border:1px solid #d7dce4;border-radius:7px;background:#fff;color:#1b2230;outline:none">
+                <option value="วางแผน">วางแผน</option>
+                <option value="กำลังดำเนินการ">กำลังดำเนินการ</option>
+                <option value="เสร็จสิ้น">เสร็จสิ้น</option>
+                <option value="ติดขัด">ติดขัด</option>
+              </select>
+              <input value="{{ p.name }}" onInput="{{ p.onName }}" placeholder="ชื่อโปรเจ็ค" style="flex:1;min-width:0;font-family:inherit;font-size:13.5px;font-weight:600;padding:7px 9px;border:1px solid transparent;border-radius:8px;background:#f6f8fa;color:#1b2230;outline:none">
+              <button onClick="{{ p.remove }}" title="ลบ" style="border:none;background:none;color:#c2cad6;font-size:14px;cursor:pointer;padding:4px 6px;flex:none">✕</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:9px 14px;margin-top:11px;align-items:center">
+              <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;color:#8a93a3">ผู้รับผิดชอบ</span><input value="{{ p.owner }}" onInput="{{ p.onOwner }}" placeholder="ฝ่าย/ชื่อ" style="width:118px;font-family:inherit;font-size:12px;padding:5px 8px;border:1px solid #e2e7ee;border-radius:7px;outline:none"></div>
+              <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;color:#8a93a3">ผลลัพธ์</span><input type="number" value="{{ p.impact }}" onInput="{{ p.onImpact }}" style="width:74px;font-family:'IBM Plex Mono',monospace;font-size:12px;padding:5px 8px;border:1px solid #e2e7ee;border-radius:7px;outline:none;text-align:right"><span style="font-size:11px;color:#8a93a3">ลบ.ม./วัน</span></div>
+              <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;color:#8a93a3">เงินลงทุน</span><input type="number" value="{{ p.budget }}" onInput="{{ p.onBudget }}" style="width:106px;font-family:'IBM Plex Mono',monospace;font-size:12px;padding:5px 8px;border:1px solid #e2e7ee;border-radius:7px;outline:none;text-align:right"><span style="font-size:11px;color:#8a93a3">บาท</span></div>
+              <div style="display:flex;align-items:center;gap:6px"><input type="date" value="{{ p.start }}" onInput="{{ p.onStart }}" style="font-family:inherit;font-size:11px;padding:4px 7px;border:1px solid #e2e7ee;border-radius:7px;outline:none;color:#67748a"><span style="color:#c2cad6">–</span><input type="date" value="{{ p.end }}" onInput="{{ p.onEnd }}" style="font-family:inherit;font-size:11px;padding:4px 7px;border:1px solid #e2e7ee;border-radius:7px;outline:none;color:#67748a"></div>
+            </div>
+            <textarea value="{{ p.desc }}" onInput="{{ p.onDesc }}" placeholder="รายละเอียด / หมายเหตุโครงการ" rows="2" style="width:100%;margin-top:10px;font-family:inherit;font-size:12px;line-height:1.5;padding:8px 10px;border:1px solid #e2e7ee;border-radius:8px;outline:none;resize:vertical;color:#1b2230;background:#fcfcfd"></textarea>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:11px">
+              <span style="font-size:11px;color:#8a93a3;white-space:nowrap">ความคืบหน้า</span>
+              <input type="range" min="0" max="100" value="{{ p.progress }}" onInput="{{ p.onProgress }}" style="flex:1">
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;width:40px;text-align:right">{{ p.progressTxt }}</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:center;gap:7px">
+            <div style="position:relative;height:26px;border-radius:7px;background:#f6f8fa;background-image:repeating-linear-gradient(90deg,#eef1f5 0,#eef1f5 1px,transparent 1px,transparent calc(100%/12))">
+              <div style="position:absolute;top:4px;height:18px;left:{{ p.ganttLeft }};width:{{ p.ganttWidth }};border:1px solid {{ p.statusColor }};border-radius:5px;overflow:hidden;background:#fff">
+                <div style="height:100%;width:{{ p.progressFillW }};background:{{ p.statusColor }};opacity:.85"></div>
+              </div>
+            </div>
+            <div style="font-size:10px;color:#9aa7b8;display:flex;justify-content:space-between"><span>{{ p.start }} – {{ p.end }}</span><span style="color:{{ p.statusColor }};font-weight:600">{{ p.status }}</span></div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="background:#fff;border:1px solid #e2e7ee;border-radius:16px;padding:20px 22px;box-shadow:0 1px 2px rgba(16,24,40,.04);margin-bottom:18px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="width:30px;height:30px;border-radius:9px;background:#e8f0fb;color:#2f6fd6;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'IBM Plex Mono',monospace">2</span>
+          <div>
+            <div style="font-size:16px;font-weight:700">การหาแหล่งน้ำสำรอง <span style="color:#9aa7b8;font-weight:500;font-size:12.5px">Backup Water Source</span></div>
+            <div style="font-size:11.5px;color:#8a93a3;margin-top:1px">ทำได้แล้ว {{ realizedSourceFmt }} / เป้าหมาย {{ targetSourceFmt }} ลบ.ม./วัน · งบลงทุน {{ sourceBudgetMFmt }} ลบ.</div>
+          </div>
+        </div>
+        <button onClick="{{ addSource }}" style="font-family:inherit;font-size:12.5px;font-weight:600;color:#2f6fd6;background:#e8f0fb;border:1px solid #cfddf2;border-radius:9px;padding:8px 14px;cursor:pointer">+ เพิ่มโปรเจ็ค</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:0 18px;margin-top:14px">
+        <div style="font-size:10.5px;color:#9aa7b8;align-self:end;padding-bottom:4px">รายละเอียดโปรเจ็ค</div>
+        <div style="display:grid;grid-template-columns:repeat(12,1fr)">
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">ก.ค.<br>69</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">ส.ค.<br>69</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">ก.ย.<br>69</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">ต.ค.<br>69</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">พ.ย.<br>69</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">ธ.ค.<br>69</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">ม.ค.<br>70</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">ก.พ.<br>70</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">มี.ค.<br>70</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">เม.ย.<br>70</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">พ.ค.<br>70</span>
+          <span style="font-size:8.5px;color:#9aa7b8;text-align:center;border-left:1px solid #eef1f5;line-height:1.1;padding:2px 0">มิ.ย.<br>70</span>
+        </div>
+      </div>
+
+      <sc-for list="{{ sourceProjects }}" as="p" hint-placeholder-count="3">
+        <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:0 18px;border-top:1px solid #eef1f5;padding:15px 0">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <select value="{{ p.status }}" onChange="{{ p.onStatus }}" style="font-family:inherit;font-size:11.5px;font-weight:600;padding:5px 8px;border:1px solid #d7dce4;border-radius:7px;background:#fff;color:#1b2230;outline:none">
+                <option value="วางแผน">วางแผน</option>
+                <option value="กำลังดำเนินการ">กำลังดำเนินการ</option>
+                <option value="เสร็จสิ้น">เสร็จสิ้น</option>
+                <option value="ติดขัด">ติดขัด</option>
+              </select>
+              <input value="{{ p.name }}" onInput="{{ p.onName }}" placeholder="ชื่อโปรเจ็ค" style="flex:1;min-width:0;font-family:inherit;font-size:13.5px;font-weight:600;padding:7px 9px;border:1px solid transparent;border-radius:8px;background:#f6f8fa;color:#1b2230;outline:none">
+              <button onClick="{{ p.remove }}" title="ลบ" style="border:none;background:none;color:#c2cad6;font-size:14px;cursor:pointer;padding:4px 6px;flex:none">✕</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:9px 14px;margin-top:11px;align-items:center">
+              <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;color:#8a93a3">ผู้รับผิดชอบ</span><input value="{{ p.owner }}" onInput="{{ p.onOwner }}" placeholder="ฝ่าย/ชื่อ" style="width:118px;font-family:inherit;font-size:12px;padding:5px 8px;border:1px solid #e2e7ee;border-radius:7px;outline:none"></div>
+              <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;color:#8a93a3">ผลลัพธ์</span><input type="number" value="{{ p.impact }}" onInput="{{ p.onImpact }}" style="width:74px;font-family:'IBM Plex Mono',monospace;font-size:12px;padding:5px 8px;border:1px solid #e2e7ee;border-radius:7px;outline:none;text-align:right"><span style="font-size:11px;color:#8a93a3">ลบ.ม./วัน</span></div>
+              <div style="display:flex;align-items:center;gap:6px"><span style="font-size:11px;color:#8a93a3">เงินลงทุน</span><input type="number" value="{{ p.budget }}" onInput="{{ p.onBudget }}" style="width:106px;font-family:'IBM Plex Mono',monospace;font-size:12px;padding:5px 8px;border:1px solid #e2e7ee;border-radius:7px;outline:none;text-align:right"><span style="font-size:11px;color:#8a93a3">บาท</span></div>
+              <div style="display:flex;align-items:center;gap:6px"><input type="date" value="{{ p.start }}" onInput="{{ p.onStart }}" style="font-family:inherit;font-size:11px;padding:4px 7px;border:1px solid #e2e7ee;border-radius:7px;outline:none;color:#67748a"><span style="color:#c2cad6">–</span><input type="date" value="{{ p.end }}" onInput="{{ p.onEnd }}" style="font-family:inherit;font-size:11px;padding:4px 7px;border:1px solid #e2e7ee;border-radius:7px;outline:none;color:#67748a"></div>
+            </div>
+            <textarea value="{{ p.desc }}" onInput="{{ p.onDesc }}" placeholder="รายละเอียด / หมายเหตุโครงการ" rows="2" style="width:100%;margin-top:10px;font-family:inherit;font-size:12px;line-height:1.5;padding:8px 10px;border:1px solid #e2e7ee;border-radius:8px;outline:none;resize:vertical;color:#1b2230;background:#fcfcfd"></textarea>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:11px">
+              <span style="font-size:11px;color:#8a93a3;white-space:nowrap">ความคืบหน้า</span>
+              <input type="range" min="0" max="100" value="{{ p.progress }}" onInput="{{ p.onProgress }}" style="flex:1">
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;width:40px;text-align:right">{{ p.progressTxt }}</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:center;gap:7px">
+            <div style="position:relative;height:26px;border-radius:7px;background:#f6f8fa;background-image:repeating-linear-gradient(90deg,#eef1f5 0,#eef1f5 1px,transparent 1px,transparent calc(100%/12))">
+              <div style="position:absolute;top:4px;height:18px;left:{{ p.ganttLeft }};width:{{ p.ganttWidth }};border:1px solid {{ p.statusColor }};border-radius:5px;overflow:hidden;background:#fff">
+                <div style="height:100%;width:{{ p.progressFillW }};background:{{ p.statusColor }};opacity:.85"></div>
+              </div>
+            </div>
+            <div style="font-size:10px;color:#9aa7b8;display:flex;justify-content:space-between"><span>{{ p.start }} – {{ p.end }}</span><span style="color:{{ p.statusColor }};font-weight:600">{{ p.status }}</span></div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="text-align:center;font-size:11px;color:#9aa7b8;margin-top:18px;font-family:'IBM Plex Mono',monospace">แก้ไข/เพิ่ม-ลบโปรเจ็คได้โดยตรง · บันทึกอัตโนมัติ · งบลงทุนรวมทั้งแผน {{ totalBudgetMFmt }} ล้านบาท · ผลลัพธ์เชื่อมกับสมดุลน้ำในหน้าติดตาม</div>
+
+  </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;100%&quot;},&quot;layout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dense&quot;,&quot;spacious&quot;],&quot;default&quot;:&quot;dense&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showRainfall&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;scenarioStart&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:0,&quot;min&quot;:-40,&quot;max&quot;:40,&quot;step&quot;:5,&quot;tsType&quot;:&quot;number&quot;}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const sc = Math.max(-40, Math.min(40, props.scenarioStart ?? 0));
+    const DEFB = { gross: 16700, recycle: 13000, rawPond: 390000, treatedPond: 210000, dryWindow: 181 };
+    let savedB = null;
+    try { savedB = JSON.parse(localStorage.getItem('waterbalance_v1')); } catch (e) { }
+    const balance = (savedB && typeof savedB === 'object') ? { ...DEFB, ...savedB } : DEFB;
+    const DEFP = [
+      { id: 1, track: 'save', name: 'ปรับปรุงระบบหล่อเย็น (Cooling optimization)', owner: 'ฝ่ายผลิต', start: '2026-07-01', end: '2026-09-30', status: 'กำลังดำเนินการ', impact: 1200, progress: 45, budget: 2500000, desc: 'เปลี่ยนหัวสเปรย์และติดตั้งระบบหมุนเวียนน้ำหล่อเย็น ลดการสูญเสียจากการระเหย' },
+      { id: 2, track: 'save', name: 'ลดการรั่วไหลในระบบท่อ', owner: 'ฝ่ายซ่อมบำรุง', start: '2026-04-01', end: '2026-08-31', status: 'เสร็จสิ้น', impact: 600, progress: 100, budget: 800000, desc: 'สำรวจและซ่อมจุดรั่วในเครือข่ายท่อหลัก ตรวจวัดด้วยมาตรวัดแบบแบ่งโซน' },
+      { id: 3, track: 'save', name: 'เพิ่มกำลังบำบัดน้ำใช้ซ้ำ', owner: 'ฝ่ายสิ่งแวดล้อม', start: '2026-10-01', end: '2027-01-31', status: 'วางแผน', impact: 2000, progress: 10, budget: 12000000, desc: 'ขยายกำลังระบบบำบัด/RO เพื่อนำน้ำกลับมาใช้ซ้ำเพิ่มอีก ~2,000 ลบ.ม./วัน' },
+      { id: 4, track: 'source', name: 'เจาะบ่อบาดาล 2 บ่อ', owner: 'ฝ่ายโยธา', start: '2026-07-01', end: '2026-10-31', status: 'กำลังดำเนินการ', impact: 1500, progress: 30, budget: 3500000, desc: 'เจาะบ่อบาดาลสำรอง 2 บ่อ พร้อมปั๊มและระบบกรอง รองรับช่วงแม่น้ำต่ำกว่าเกณฑ์สูบ' },
+      { id: 5, track: 'source', name: 'จัดหา/ซื้อน้ำจากแหล่งใกล้เคียง', owner: 'ฝ่ายจัดซื้อ', start: '2026-11-01', end: '2027-02-28', status: 'วางแผน', impact: 1000, progress: 0, budget: 1500000, desc: 'ทำสัญญาซื้อน้ำดิบจากแหล่ง/อบต. ใกล้เคียงไว้ใช้ช่วงวิกฤต' },
+      { id: 6, track: 'source', name: 'ระบบเก็บน้ำฝน (Rainwater harvesting)', owner: 'ฝ่ายสิ่งแวดล้อม', start: '2026-07-01', end: '2026-12-31', status: 'กำลังดำเนินการ', impact: 800, progress: 25, budget: 4000000, desc: 'ก่อสร้างสระเก็บน้ำฝนและระบบดักน้ำจากหลังคาโรงงาน' },
+    ];
+    let savedP = null;
+    try { savedP = JSON.parse(localStorage.getItem('mitigation_v2')); } catch (e) { }
+    const projects = (savedP && Array.isArray(savedP) && savedP.length) ? savedP : DEFP;
+    let savedR = null;
+    try { savedR = JSON.parse(localStorage.getItem('water_reading_v1')); } catch (e) { }
+    const reading = (savedR && typeof savedR === 'object' && typeof savedR.level === 'number') ? savedR : { level: 110.88, date: '30 มิ.ย. 2569' };
+    let view = 'monitor';
+    try { const v = localStorage.getItem('platform_view'); if (v === 'monitor' || v === 'plan') view = v; } catch (e) { }
+    this.state = { scenario: sc, visYears: { 2024: true, 2025: true, 2026: true }, hoverM: null, balance, projects, nextId: projects.reduce((m, p) => Math.max(m, p.id), 0) + 1, view, reading };
+  }
+
+  setView(v) { this.setState({ view: v }); try { localStorage.setItem('platform_view', v); } catch (e) { } }
+  setReading(field, val) {
+    this.setState(s => ({ reading: { ...s.reading, [field]: val } }), () => {
+      try { localStorage.setItem('water_reading_v1', JSON.stringify(this.state.reading)); } catch (e) { }
+    });
+  }
+  setBal(field, val) {
+    this.setState(s => ({ balance: { ...s.balance, [field]: Math.max(0, val || 0) } }), () => {
+      try { localStorage.setItem('waterbalance_v1', JSON.stringify(this.state.balance)); } catch (e) { }
+    });
+  }
+
+  persistP() { try { localStorage.setItem('mitigation_v2', JSON.stringify(this.state.projects)); } catch (e) { } }
+  upd(id, f, v) { this.setState(s => ({ projects: s.projects.map(p => p.id === id ? { ...p, [f]: v } : p) }), () => this.persistP()); }
+  addProject(track) {
+    this.setState(s => ({
+      projects: [...s.projects, { id: s.nextId, track, name: '', owner: '', start: '2026-07-01', end: '2026-12-31', status: 'วางแผน', impact: 0, progress: 0, budget: 0, desc: '' }],
+      nextId: s.nextId + 1,
+    }), () => this.persistP());
+  }
+  removeProject(id) { this.setState(s => ({ projects: s.projects.filter(p => p.id !== id) }), () => this.persistP()); }
+  enrich(p) {
+    const WIN = 2026 * 12 + 6;
+    const ST = { 'วางแผน': ['#9aa7b8', '#eef1f5'], 'กำลังดำเนินการ': ['#2f6fd6', '#e8f0fb'], 'เสร็จสิ้น': ['#2f9e6b', '#eaf6ef'], 'ติดขัด': ['#d6483a', '#fdecea'] };
+    const mi = d => { const a = String(d).split('-').map(Number); return a[0] * 12 + ((a[1] || 1) - 1); };
+    const cl = v => Math.max(0, Math.min(11, v));
+    const s = cl(mi(p.start) - WIN), e = cl(mi(p.end) - WIN);
+    const span = Math.max(1, e - s + 1);
+    const st = ST[p.status] || ST['วางแผน'];
+    return {
+      ...p,
+      statusColor: st[0], statusBg: st[1],
+      ganttLeft: (s / 12 * 100).toFixed(2) + '%',
+      ganttWidth: (span / 12 * 100).toFixed(2) + '%',
+      progressFillW: (p.progress || 0) + '%',
+      progressTxt: (p.progress || 0) + '%',
+      onName: ev => this.upd(p.id, 'name', ev.target.value),
+      onOwner: ev => this.upd(p.id, 'owner', ev.target.value),
+      onStart: ev => this.upd(p.id, 'start', ev.target.value),
+      onEnd: ev => this.upd(p.id, 'end', ev.target.value),
+      onStatus: ev => this.upd(p.id, 'status', ev.target.value),
+      onImpact: ev => this.upd(p.id, 'impact', parseInt(ev.target.value, 10) || 0),
+      onBudget: ev => this.upd(p.id, 'budget', parseInt(ev.target.value, 10) || 0),
+      onDesc: ev => this.upd(p.id, 'desc', ev.target.value),
+      onProgress: ev => this.upd(p.id, 'progress', parseInt(ev.target.value, 10) || 0),
+      remove: () => this.removeProject(p.id),
+    };
+  }
+
+  get cfg() {
+    const lvl = 110.91;
+    const curDate = '6 ก.ค. 2569';
+    return {
+      months: ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'],
+      water: {
+        2024: [null, null, 108.88, 109.10, 109.20, 109.55, 115.45, 109.79, 112.64, 111.83, 108.77, 108.45],
+        2025: [108.39, 109.14, 111.09, 111.01, 111.03, 109.24, 109.75, 110.27, 112.62, 115.07, 110.29, 111.16],
+        2026: [111.11, 111.02, 110.74, 110.74, 110.74, 110.88, 110.91, null, null, null, null, null],
+      },
+      yearMeta: [
+        { y: 2024, be: '2567', color: '#1f9aa8', tag: '' },
+        { y: 2025, be: '2568', color: '#e0a020', tag: '' },
+        { y: 2026, be: '2569', color: '#2f6fd6', tag: '' },
+      ],
+      normalRain: [0, 1, 3, 3, 10, 21, 76, 229, 12, 3, 44, 3],
+      rainActual: [0, 4.2, 9.2, 8, 9.6, 0],
+      thr: { bank: 119.19, bed: 107.74, z10: 108.89, z30: 111.18, z70: 115.76 },
+      curLevel: lvl, curDate,
+      rainYTD: 31, rainNormalYTD: 38,
+      outlook: [
+        { m: 'ก.ค.', be: '69', base: 18 }, { m: 'ส.ค.', be: '69', base: 12 },
+        { m: 'ก.ย.', be: '69', base: 10 }, { m: 'ต.ค.', be: '69', base: 22 },
+        { m: 'พ.ย.', be: '69', base: 42 }, { m: 'ธ.ค.', be: '69', base: 58 },
+        { m: 'ม.ค.', be: '70', base: 72 }, { m: 'ก.พ.', be: '70', base: 84 },
+        { m: 'มี.ค.', be: '70', base: 91 }, { m: 'เม.ย.', be: '70', base: 88 },
+        { m: 'พ.ค.', be: '70', base: 55 }, { m: 'มิ.ย.', be: '70', base: 30 },
+      ],
+    };
+  }
+
+  clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  zoneOf(v) {
+    const t = this.cfg.thr;
+    if (v < t.z10) return { name: 'น้ำน้อยวิกฤต', short: 'วิกฤต', color: '#d6483a', halo: '#fdecea' };
+    if (v < t.z30) return { name: 'น้ำน้อย', short: 'น้ำน้อย', color: '#e0a020', halo: '#fcf4e3' };
+    if (v < t.z70) return { name: 'น้ำปานกลาง', short: 'ปานกลาง', color: '#2f9e6b', halo: '#eaf6ef' };
+    return { name: 'น้ำมาก', short: 'น้ำมาก', color: '#2f6fd6', halo: '#e8f0fb' };
+  }
+  riskColor(v) { return v >= 60 ? '#d6483a' : v >= 30 ? '#e0a020' : '#2f9e6b'; }
+  adjRisk(base, s) { return Math.round(this.clamp(base - s * 120, 0, 100)); }
+  toggleYear(y) { this.setState(st => ({ visYears: { ...st.visYears, [y]: !st.visYears[y] } })); }
+
+  waterChart() {
+    const h = React.createElement;
+    const c = this.cfg, st = this.state;
+    const showRain = this.props.showRainfall ?? true;
+    const W = 760, H = 348, P = { l: 42, r: 14, t: 14, b: 30 };
+    const plotW = W - P.l - P.r, plotH = H - P.t - P.b;
+    const xi = i => P.l + (i / 11) * plotW;
+    const yMin = 106, yMax = 120, t = c.thr;
+    const yy = v => P.t + (1 - (v - yMin) / (yMax - yMin)) * plotH;
+    const els = [];
+    const band = (a, b, col, k) => els.push(h('rect', { key: k, x: P.l, y: yy(b), width: plotW, height: yy(a) - yy(b), fill: col }));
+    band(yMin, t.z10, '#fbe9e6', 'zc');
+    band(t.z10, t.z30, '#fcf3e0', 'zl');
+    band(t.z30, t.z70, '#eef7f1', 'zm');
+    band(t.z70, yMax, '#eaf1fb', 'zh');
+    if (showRain) {
+      const bw = plotW / 11 * 0.5, baseY = yy(yMin);
+      c.normalRain.forEach((r, i) => {
+        const bh = (r / 300) * plotH * 0.34;
+        els.push(h('rect', { key: 'rb' + i, x: xi(i) - bw / 2, y: baseY - bh, width: bw, height: bh, rx: 2, fill: '#cfddf2', opacity: 0.7 }));
+        els.push(h('text', { key: 'rl' + i, x: xi(i), y: baseY - bh - 3, textAnchor: 'middle', fontSize: 8, fontWeight: 600, fill: '#8aa6cc', fontFamily: 'IBM Plex Mono, monospace' }, r));
+      });
+    }
+    [108, 110, 112, 114, 116, 118, 120].forEach(v => {
+      els.push(h('line', { key: 'g' + v, x1: P.l, x2: W - P.r, y1: yy(v), y2: yy(v), stroke: '#ffffff', strokeWidth: 1, opacity: 0.7 }));
+      els.push(h('text', { key: 'gt' + v, x: P.l - 6, y: yy(v) + 3.5, textAnchor: 'end', fontSize: 9.5, fill: '#9aa7b8', fontFamily: 'IBM Plex Mono, monospace' }, v));
+    });
+    const tline = (v, col, label, dash) => {
+      els.push(h('line', { key: 'tl' + label, x1: P.l, x2: W - P.r, y1: yy(v), y2: yy(v), stroke: col, strokeWidth: 1.5, strokeDasharray: dash }));
+      els.push(h('text', { key: 'tt' + label, x: W - P.r - 2, y: yy(v) - 4, textAnchor: 'end', fontSize: 9.5, fontWeight: 600, fill: col, fontFamily: 'IBM Plex Sans Thai' }, label));
+    };
+    tline(t.bank, '#d6483a', 'ระดับตลิ่ง ' + t.bank, '4 3');
+    tline(t.bed, '#1b2230', 'ท้องน้ำ ' + t.bed, '4 3');
+    c.months.forEach((m, i) => els.push(h('text', { key: 'xl' + i, x: xi(i), y: H - 10, textAnchor: 'middle', fontSize: 9.5, fill: '#9aa7b8' }, m)));
+    c.yearMeta.forEach(ym => {
+      if (!st.visYears[ym.y]) return;
+      const data = c.water[ym.y];
+      let d = '';
+      data.forEach((v, i) => { if (v == null) return; d += (d ? ' L' : 'M') + xi(i) + ' ' + yy(v); });
+      const thick = ym.y === 2026;
+      els.push(h('path', { key: 'ln' + ym.y, d, fill: 'none', stroke: ym.color, strokeWidth: thick ? 3 : 2, strokeLinejoin: 'round', strokeLinecap: 'round', opacity: thick ? 1 : 0.92 }));
+      data.forEach((v, i) => { if (v == null) return; els.push(h('circle', { key: 'pt' + ym.y + i, cx: xi(i), cy: yy(v), r: thick ? 3.2 : 2.2, fill: '#fff', stroke: ym.color, strokeWidth: thick ? 2.4 : 1.6 })); });
+    });
+    if (st.hoverM != null) {
+      const i = st.hoverM;
+      els.push(h('line', { key: 'hv', x1: xi(i), x2: xi(i), y1: P.t, y2: yy(yMin), stroke: '#1b2230', strokeWidth: 1, strokeDasharray: '3 3', opacity: 0.4 }));
+      const rows = c.yearMeta.filter(ym => st.visYears[ym.y] && c.water[ym.y][i] != null);
+      const bw = 146, lh = 16, bh = 22 + rows.length * lh;
+      let bx = xi(i) + 10; if (bx + bw > W - 4) bx = xi(i) - bw - 10;
+      const by = P.t + 6;
+      const tip = [h('rect', { key: 'tb', x: bx, y: by, width: bw, height: bh, rx: 7, fill: '#1b2230', opacity: 0.95 }),
+      h('text', { key: 'th', x: bx + 10, y: by + 15, fontSize: 11, fontWeight: 700, fill: '#fff', fontFamily: 'IBM Plex Sans Thai' }, c.months[i] + ' · ฝน ' + c.normalRain[i] + 'มม.')];
+      rows.forEach((ym, k) => {
+        tip.push(h('circle', { key: 'tc' + k, cx: bx + 12, cy: by + 30 + k * lh - 3.5, r: 3.5, fill: ym.color }));
+        tip.push(h('text', { key: 'tx' + k, x: bx + 20, y: by + 30 + k * lh, fontSize: 10.5, fill: '#cfd6e0', fontFamily: 'IBM Plex Mono, monospace' }, ym.be + ': ' + c.water[ym.y][i].toFixed(2) + ' ม.รทก.'));
+      });
+      els.push(h('g', { key: 'tip' }, tip));
+    }
+    els.push(h('rect', {
+      key: 'ov', x: P.l, y: P.t, width: plotW, height: plotH, fill: 'transparent',
+      onMouseMove: e => {
+        const r = e.currentTarget.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width * W;
+        const i = this.clamp(Math.round((x - P.l) / (plotW / 11)), 0, 11);
+        if (i !== this.state.hoverM) this.setState({ hoverM: i });
+      },
+      onMouseLeave: () => this.setState({ hoverM: null }),
+    }));
+    return h('svg', { viewBox: '0 0 ' + W + ' ' + H, style: { width: '100%', height: 'auto', display: 'block', marginTop: '4px' } }, els);
+  }
+
+  gauge() {
+    const h = React.createElement;
+    const c = this.cfg, t = c.thr;
+    const W = 232, H = 300, gx = 104, gw = 44, top = 18, bot = H - 30;
+    const yMin = 106, yMax = 120;
+    const yy = v => bot - ((v - yMin) / (yMax - yMin)) * (bot - top);
+    const els = [];
+    els.push(h('rect', { key: 'tk', x: gx, y: top, width: gw, height: bot - top, rx: 9, fill: '#f1f4f8', stroke: '#e2e7ee' }));
+    const zone = (a, b, col, k) => h('rect', { key: k, x: gx, y: yy(b), width: gw, height: yy(a) - yy(b), fill: col });
+    els.push(h('g', { key: 'zones', clipPath: 'inset(0 round 9px)' }, [
+      zone(yMin, t.z10, '#f4c6c0', 'z1'), zone(t.z10, t.z30, '#f6e3b8', 'z2'),
+      zone(t.z30, t.z70, '#cfe9d8', 'z3'), zone(t.z70, yMax, '#cadffb', 'z4'),
+    ]));
+    els.push(h('rect', { key: 'fill', x: gx + 6, y: yy(c.curLevel), width: gw - 12, height: bot - yy(c.curLevel), rx: 6, fill: '#2f6fd6', opacity: 0.9 }));
+    els.push(h('line', { key: 'cm', x1: gx - 6, x2: gx + gw + 6, y1: yy(c.curLevel), y2: yy(c.curLevel), stroke: '#1b2230', strokeWidth: 2 }));
+    els.push(h('text', { key: 'cv', x: gx + gw + 10, y: yy(c.curLevel) - 3, fontSize: 13.5, fontWeight: 700, fill: '#1b2230', fontFamily: 'IBM Plex Mono, monospace' }, c.curLevel.toFixed(2)));
+    els.push(h('text', { key: 'cvu', x: gx + gw + 10, y: yy(c.curLevel) + 10, fontSize: 9, fill: '#67748a' }, 'ม.รทก. ปัจจุบัน'));
+    const tick = (v, label, col) => {
+      els.push(h('line', { key: 'gk' + label, x1: gx - 4, x2: gx, y1: yy(v), y2: yy(v), stroke: col, strokeWidth: 2 }));
+      els.push(h('text', { key: 'gl' + label, x: gx - 8, y: yy(v) + 2, textAnchor: 'end', fontSize: 9.5, fill: '#67748a', fontFamily: 'IBM Plex Sans Thai' }, label));
+      els.push(h('text', { key: 'gn' + label, x: gx - 8, y: yy(v) + 13, textAnchor: 'end', fontSize: 8.5, fill: '#b3bccb', fontFamily: 'IBM Plex Mono, monospace' }, v.toFixed(2)));
+    };
+    tick(t.bank, 'ตลิ่ง', '#d6483a');
+    tick(t.z70, 'น้ำมาก', '#2f6fd6');
+    tick(t.z30, 'ปานกลาง', '#2f9e6b');
+    tick(t.z10, 'น้ำน้อย', '#e0a020');
+    tick(t.bed, 'ท้องน้ำ', '#1b2230');
+    const zlab = (a, b, txt, col) => els.push(h('text', { key: 'zl' + txt, x: gx + gw / 2, y: (yy(a) + yy(b)) / 2 + 3, textAnchor: 'middle', fontSize: 8.5, fontWeight: 700, fill: col, fontFamily: 'IBM Plex Sans Thai' }, txt));
+    zlab(t.z70, yMax, 'มาก', '#2f6fd6');
+    zlab(t.z30, t.z70, 'ปานกลาง', '#2f9e6b');
+    zlab(t.z10, t.z30, 'น้อย', '#b8860b');
+    zlab(yMin, t.z10, 'วิกฤต', '#d6483a');
+    return h('svg', { viewBox: '0 0 ' + W + ' ' + H, style: { width: '100%', height: 'auto', display: 'block' } }, els);
+  }
+
+  riskCalendar() {
+    const h = React.createElement;
+    const c = this.cfg, s = this.state.scenario / 100;
+    const cells = c.outlook.map((o, i) => {
+      const v = this.adjRisk(o.base, s);
+      const col = this.riskColor(v);
+      const bg = v >= 60 ? '#fdeceA' : v >= 30 ? '#fcf4e3' : '#eaf6ef';
+      return h('div', { key: i, style: { background: bg, border: '1px solid ' + col + '33', borderRadius: '10px', padding: '10px 8px 9px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', position: 'relative', overflow: 'hidden' } }, [
+        h('div', { key: 'm', style: { fontSize: '11.5px', fontWeight: 600, color: '#1b2230' } }, o.m),
+        h('div', { key: 'y', style: { fontSize: '8.5px', color: '#9aa7b8', fontFamily: 'IBM Plex Mono, monospace', marginTop: '-3px' } }, "'" + o.be),
+        h('div', { key: 'v', style: { fontSize: '17px', fontWeight: 700, color: col, fontFamily: 'IBM Plex Mono, monospace', marginTop: '2px' } }, v),
+        h('div', { key: 'b', style: { width: '100%', height: '4px', borderRadius: '999px', background: '#ffffff' } }, h('div', { style: { width: v + '%', height: '100%', borderRadius: '999px', background: col } })),
+      ]);
+    });
+    return h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: '8px' } }, cells);
+  }
+
+  rainMini() {
+    const h = React.createElement;
+    const c = this.cfg;
+    const labels = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.'];
+    const nrm = c.normalRain.slice(0, 6), act = c.rainActual.slice(0, 6);
+    const W = 320, H = 156, P = { l: 8, r: 8, t: 20, b: 22 };
+    const plotW = W - P.l - P.r, plotH = H - P.t - P.b;
+    const rawMax = Math.max(1, ...nrm.map(v => v || 0), ...act.map(v => v || 0));
+    const yMax = Math.max(5, Math.ceil(rawMax * 1.28 / 5) * 5);
+    const yy = v => P.t + (1 - v / yMax) * plotH;
+    const gw = plotW / 6, els = [];
+    for (let g = 0; g <= 2; g++) { const gv = yMax * g / 2; els.push(h('line', { key: 'g' + g, x1: P.l, x2: W - P.r, y1: yy(gv), y2: yy(gv), stroke: '#eef1f5', strokeWidth: 1 })); els.push(h('text', { key: 'gt' + g, x: P.l, y: yy(gv) - 2, fontSize: 7, fill: '#c2cad6', fontFamily: 'IBM Plex Mono, monospace' }, Math.round(gv))); }
+    labels.forEach((m, i) => {
+      const cx = P.l + gw * i + gw / 2, bw = gw * 0.32;
+      const n = nrm[i] || 0, a = (act[i] == null ? 0 : act[i]);
+      els.push(h('rect', { key: 'n' + i, x: cx - bw - 2, y: yy(n), width: bw, height: yy(0) - yy(n), rx: 2, fill: '#cfddf2' }));
+      els.push(h('rect', { key: 'a' + i, x: cx + 2, y: yy(a), width: bw, height: yy(0) - yy(a), rx: 2, fill: '#2f6fd6' }));
+      if (n > 0) els.push(h('text', { key: 'nl' + i, x: cx - bw / 2 - 2, y: yy(n) - 3, textAnchor: 'middle', fontSize: 7.5, fill: '#7e9bc4', fontFamily: 'IBM Plex Mono, monospace' }, Math.round(n)));
+      if (a > 0) els.push(h('text', { key: 'al' + i, x: cx + bw / 2 + 2, y: yy(a) - 3, textAnchor: 'middle', fontSize: 7.5, fontWeight: 600, fill: '#2f6fd6', fontFamily: 'IBM Plex Mono, monospace' }, a));
+      els.push(h('text', { key: 'l' + i, x: cx, y: H - 7, textAnchor: 'middle', fontSize: 8.5, fill: '#9aa7b8' }, m));
+    });
+    return h('svg', { viewBox: '0 0 ' + W + ' ' + H, style: { width: '100%', height: 'auto', display: 'block', marginTop: '10px' } }, els);
+  }
+
+  yearChips() {
+    const h = React.createElement;
+    return this.cfg.yearMeta.map(ym => {
+      const on = this.state.visYears[ym.y];
+      return h('button', { key: ym.y, onClick: () => this.toggleYear(ym.y), style: { display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '12px', fontWeight: 600, padding: '5px 11px', borderRadius: '999px', border: '1px solid ' + (on ? ym.color : '#e2e7ee'), background: on ? ym.color + '14' : '#fff', color: on ? '#1b2230' : '#9aa7b8' } }, [
+        h('span', { key: 'd', style: { width: '9px', height: '9px', borderRadius: '50%', background: on ? ym.color : '#cfd6e0' } }),
+        h('span', { key: 't' }, ym.be),
+        h('span', { key: 'g', style: { fontSize: '10px', fontWeight: 400, color: on ? '#67748a' : '#b3bccb' } }, ym.tag),
+      ]);
+    });
+  }
+
+  monitorVals() {
+    const c = this.cfg, s = this.state.scenario / 100;
+    const zone = this.zoneOf(c.curLevel);
+    const layout = this.props.layout ?? 'dense';
+    const dense = layout !== 'spacious';
+    const adj = c.outlook.map(o => ({ ...o, v: this.adjRisk(o.base, s) }));
+    const high = adj.filter(o => o.v >= 60);
+    const highRiskCount = high.length;
+    const peak = adj.reduce((a, b) => b.v > a.v ? b : a, adj[0]);
+    const riskWindow = high.length ? high[0].m + " '" + high[0].be + ' – ' + high[high.length - 1].m + " '" + high[high.length - 1].be : 'ไม่มีเดือนเสี่ยงสูง';
+    const advice = s < -0.05 ? 'ฝนต่ำกว่าเกณฑ์ — ควรสำรองน้ำต้นฤดูแล้ง พิจารณาเลื่อนแผนเพาะปลูก/เก็บเกี่ยวให้พ้นช่วงเสี่ยง' : s > 0.05 ? 'แนวโน้มฝนดีกว่าเกณฑ์ — ความเสี่ยงแล้งลดลง แต่ยังควรเฝ้าระวังช่วงปลายฤดูแล้ง' : 'สภาพใกล้เคียงค่าเฉลี่ย — ติดตามระดับน้ำช่วง ม.ค.–เม.ย. ซึ่งเป็นจุดเสี่ยงสูงสุด';
+    const rainPct = Math.round((1 - c.rainYTD / c.rainNormalYTD) * 100);
+    const B = this.state.balance;
+    const gross = B.gross, recycle = Math.min(B.recycle, B.gross), rawPond = B.rawPond, treatedPond = B.treatedPond, dryWindow = B.dryWindow;
+    const netIntake = Math.max(0, gross - recycle);
+    const totalStore = rawPond + treatedPond;
+    const recyclePct = gross ? Math.round(recycle / gross * 100) : 0;
+    const bufferDays = netIntake > 0 ? Math.round(totalStore / netIntake) : Infinity;
+    const bufferNoRecycle = gross ? Math.round(rawPond / gross) : 0;
+    const bufFinite = isFinite(bufferDays);
+    const shortfall = bufFinite ? Math.max(0, dryWindow - bufferDays) : 0;
+    const runwayPctRaw = bufFinite ? bufferDays / dryWindow : 1;
+    const runwayColor = runwayPctRaw >= 0.9 ? '#2f9e6b' : runwayPctRaw >= 0.5 ? '#e0a020' : '#d6483a';
+    const bufferDaysLabel = bufFinite ? bufferDays.toLocaleString() : '∞';
+    const scStr = (this.state.scenario > 0 ? '+' : '') + this.state.scenario;
+    const scColor = this.state.scenario < -3 ? '#ff8a7a' : this.state.scenario > 3 ? '#8fe0b0' : '#cfd6e0';
+    return {
+      curStatusWord: zone.name, curStatusColor: zone.color, curStatusHalo: zone.halo,
+      curLevel: c.curLevel.toFixed(2),
+      readingDate: c.curDate,
+      aboveCritical: ((c.curLevel - c.thr.z10) >= 0 ? '+' : '−') + Math.abs(c.curLevel - c.thr.z10).toFixed(2),
+      bankVal: c.thr.bank.toFixed(2), bedVal: c.thr.bed.toFixed(2),
+      pctCapacity: Math.round((c.curLevel - c.thr.bed) / (c.thr.bank - c.thr.bed) * 100),
+      capacityZone: zone.short, capColor: zone.color,
+      recentRate: '+11', recentTrendWord: 'ฟื้นตัว',
+      leadTimeDate: 'มี.ค. 2570', leadTimeDays: 270,
+      rainPctSigned: '−' + rainPct,
+      rainMiniEl: this.rainMini(),
+      recyclePct, netIntake: netIntake.toLocaleString(), bufferDays: bufferDaysLabel, bufferNoRecycle,
+      grossVal: gross, recycleVal: recycle, rawPondVal: rawPond, treatedPondVal: treatedPond,
+      totalStoreFmt: totalStore.toLocaleString(),
+      onGross: e => this.setBal('gross', parseInt(e.target.value, 10)),
+      onRecycle: e => this.setBal('recycle', parseInt(e.target.value, 10)),
+      onRawPond: e => this.setBal('rawPond', parseInt(e.target.value, 10)),
+      onTreatedPond: e => this.setBal('treatedPond', parseInt(e.target.value, 10)),
+      resetBalance: () => { try { localStorage.removeItem('waterbalance_v1'); } catch (e) { } this.setState({ balance: { gross: 16700, recycle: 13000, rawPond: 390000, treatedPond: 210000, dryWindow: 181 } }); },
+      runwayPct: Math.min(100, Math.round(runwayPctRaw * 100)), runwayColor,
+      recycleBadge: 'การบำบัดน้ำใช้ซ้ำ + บ่อบำบัด ช่วยยืดบ่อสำรองจาก ~' + bufferNoRecycle + ' วัน เป็น ~' + bufferDaysLabel + ' วัน',
+      balanceWarning: shortfall > 0 ? 'บ่อสำรองรวมใช้ได้ ~' + bufferDaysLabel + ' วัน ใกล้เคียงฤดูแล้ง ~' + dryWindow + ' วัน → ขาดเพียง ~' + shortfall + ' วัน เพิ่มอัตราบำบัด/ความจุเล็กน้อยก็ครอบคลุมทั้งฤดู' : 'บ่อสำรองรวมใช้ได้ ~' + bufferDaysLabel + ' วัน ครอบคลุมฤดูแล้ง ~' + dryWindow + ' วัน',
+      analysisGridStyle: dense ? 'grid-template-columns:repeat(3,1fr)' : 'grid-template-columns:1fr',
+      peakRiskMonth: peak.m + " '" + peak.be, peakRiskVal: peak.v, peakRiskColor: this.riskColor(peak.v),
+      riskWindow, highRiskCount, riskAdvice: advice,
+      rainYTD: c.rainYTD, rainPct,
+      scenario: this.state.scenario, scenarioPct: scStr, scenarioColor: scColor,
+      onScenario: e => this.setState({ scenario: parseInt(e.target.value, 10) }),
+      resetScenario: () => this.setState({ scenario: 0 }),
+      waterChartEl: this.waterChart(),
+      gaugeEl: this.gauge(),
+      riskCalendarEl: this.riskCalendar(),
+      yearChipsEl: this.yearChips(),
+      kpiGridStyle: 'grid-template-columns:repeat(' + (dense ? 4 : 2) + ',1fr)',
+      observedGridStyle: dense ? 'grid-template-columns:1fr 300px' : 'grid-template-columns:1fr',
+      riskGridStyle: dense ? 'grid-template-columns:1fr 300px' : 'grid-template-columns:1fr',
+    };
+  }
+
+  planVals() {
+    const B = this.state.balance;
+    const netBaseline = Math.max(0, (B.gross || 0) - (B.recycle || 0));
+    const totalStore = (B.rawPond || 0) + (B.treatedPond || 0);
+    const dryWindow = B.dryWindow || 181;
+    const ps = this.state.projects;
+    const sv = ps.filter(p => p.track === 'save'), so = ps.filter(p => p.track === 'source');
+    const sum = (arr, f) => arr.reduce((a, p) => a + f(p), 0);
+    const done = p => (p.progress || 0) >= 100;
+    const targetSaving = sum(sv, p => p.impact || 0);
+    const realizedSaving = sum(sv, p => done(p) ? (p.impact || 0) : 0);
+    const targetSource = sum(so, p => p.impact || 0);
+    const realizedSource = sum(so, p => done(p) ? (p.impact || 0) : 0);
+    const savingBudget = sum(sv, p => p.budget || 0), sourceBudget = sum(so, p => p.budget || 0);
+    const totalBudget = savingBudget + sourceBudget;
+    const M = v => (v / 1e6).toFixed(2);
+    const realizedTotal = realizedSaving + realizedSource;
+    const targetTotal = targetSaving + targetSource;
+    const effNetR = Math.max(0, netBaseline - realizedTotal);
+    const effNetF = Math.max(0, netBaseline - targetTotal);
+    const bufR = effNetR > 0 ? Math.round(totalStore / effNetR) : null;
+    const bufF = effNetF > 0 ? Math.round(totalStore / effNetF) : null;
+    const bufBaseline = netBaseline > 0 ? Math.round(totalStore / netBaseline) : 0;
+    const bufRLabel = bufR === null ? 'ครอบคลุม' : bufR.toLocaleString() + ' วัน';
+    const bufFLabel = bufF === null ? 'แผนเต็ม: ครอบคลุมทั้งฤดูแล้ง' : 'แผนเต็ม: ~' + bufF.toLocaleString() + ' วัน';
+    const bufBarPct = bufR === null ? 100 : Math.min(100, Math.round(bufR / dryWindow * 100));
+    const bufBarColor = bufBarPct >= 90 ? '#8fe0b0' : bufBarPct >= 50 ? '#f0c060' : '#ff8a7a';
+    return {
+      savingProjects: sv.map(p => this.enrich(p)),
+      sourceProjects: so.map(p => this.enrich(p)),
+      realizedSavingFmt: realizedSaving.toLocaleString(), targetSavingFmt: targetSaving.toLocaleString(),
+      realizedSourceFmt: realizedSource.toLocaleString(), targetSourceFmt: targetSource.toLocaleString(),
+      savingPct: targetSaving ? Math.round(realizedSaving / targetSaving * 100) : 0,
+      sourcePct: targetSource ? Math.round(realizedSource / targetSource * 100) : 0,
+      savingBudgetMFmt: M(savingBudget), sourceBudgetMFmt: M(sourceBudget), totalBudgetMFmt: M(totalBudget),
+      bufBaselineFmt: bufBaseline.toLocaleString(), bufRLabel, bufFLabel, bufBarPct, bufBarColor,
+      dryWindowFmt: dryWindow.toLocaleString(),
+      addSaving: () => this.addProject('save'),
+      addSource: () => this.addProject('source'),
+    };
+  }
+
+  renderVals() {
+    const mon = this.state.view === 'monitor';
+    return {
+      showMonitor: mon,
+      showPlan: !mon,
+      goMonitor: () => this.setView('monitor'),
+      goPlan: () => this.setView('plan'),
+      ...this.monitorVals(),
+      ...this.planVals(),
+    };
+  }
+}
+</script>
+</body>
+</html>
